@@ -1,23 +1,40 @@
 # Le Piano · Café Restaurant
 
-Static website for Le Piano café-restaurant (Remara): a 3D piano hero (Three.js), the menu with 9 categories, opening hours and contact.
+Website for Le Piano café-restaurant (Remara), built with **Next.js** (App Router, TypeScript) and **Three.js**.
 
-## Files
-- `index.html`: the whole site (HTML, CSS, JS, menu data)
-- `logo.png`, `logo-round.png`: the café logo
-- `three.min.js`: Three.js r128, bundled locally
+- Home page with an interactive 3D piano keyboard (keys play a soft note when tapped)
+- The menu: 9 categories, each with its own page at `/menu/<category>`
+- Opening hours, address and Instagram contact
 
-## Run locally
-Open `index.html` in a browser, or serve the folder:
+## Getting started
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
+```
+
+## Project structure
 
 ```
-python3 -m http.server 8000
+app/
+  layout.tsx          fonts (Cormorant Garamond + Jost) and metadata
+  page.tsx            home page
+  menu/[id]/page.tsx  one page per menu category (statically generated)
+  globals.css         all styles
+components/
+  PianoHero.tsx       the Three.js piano scene
+  Nav.tsx, Footer.tsx, Reveal.tsx, Icon.tsx
+lib/menu.ts           the menu data
+public/               logo
 ```
 
-## Edit the menu
-The menu lives in the `MENU` array at the bottom of `index.html`. Each item is `[name, description, price in DH, optional tag]`.
+## Editing the menu
 
+Everything is in `lib/menu.ts`. Each item is `[name, description, price in DH, optional tag]`.
 The dishes, prices and hours are placeholders until the café's real menu is added.
 
-## Deploy
-It is a plain static site: GitHub Pages (Settings → Pages → deploy from `main`), Netlify or Vercel all work as-is.
+## Deploying
+
+The easiest option is [Vercel](https://vercel.com/new): import this repository and deploy, no settings needed.
